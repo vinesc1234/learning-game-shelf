@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="A 3D library of 101 learning game formats for learning and selling technology. Click a box to see how to run it.">
 <title>Learning Game Library 3D</title>
+<meta name="claude:search" content="A 3D library of learning game formats on carved wood bookshelves, where you browse game boxes, read each game on a library checkout card, and use a step-by-step builder to describe your idea, drop in course files or links, and get matched games plus a starter prompt. Like a cozy bookstore or game shop for training games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&family=Bungee&family=Alfa+Slab+One&family=Righteous&family=Lilita+One&family=Fraunces:opsz,wght@9..144,900&family=Inter:wght@400;500;600&family=Special+Elite&family=Caveat:wght@600;700&family=Kalam:wght@400&display=swap">
@@ -195,7 +196,7 @@ body.bopen .bar { display: none; }
 .bx .gbox .glabel { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #E3CFB0; display: block; }
 .bx .gbox .gtitle { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 19px; line-height: 1.2; display: block; overflow-wrap: anywhere; }
 .bx .gbox .prog { flex: none; padding: 5px 9px; border-radius: 10px; background: var(--accent); color: var(--ink); font-size: 12px; font-weight: 600; }
-.bx .slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.bx .slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .bx .slot { min-height: 54px; padding: 4px 2px; border-radius: 10px; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
 .bx .slot .sl { font-size: 10px; text-transform: uppercase; letter-spacing: .05em; }
 .bx .slot .sv { font-size: 13px; font-weight: 600; }
@@ -229,6 +230,18 @@ body.bopen .bar { display: none; }
 .bx h2.sect { font-size: 22px; margin-top: 6px; }
 .bx textarea.ptext { min-height: 300px; font: 13px/1.5 "JetBrains Mono", Consolas, monospace; border-width: 1px; border-color: var(--line); }
 .bx .copied2 { font-size: 13px; color: var(--link); font-weight: 600; text-align: center; }
+.bx .drop { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 18px 14px; border-radius: 16px; border: 2px dashed #B89A72; background: transparent; color: var(--ink); font-size: 14px; }
+.bx .drop.over { background: var(--sand); border-color: var(--ink); }
+.bx .drop .browse { color: var(--link); text-decoration: underline; cursor: pointer; font-weight: 600; }
+.bx .drop:focus-within { outline: 3px solid var(--link); outline-offset: 2px; }
+.bx .flist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.bx .flist li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 8px; padding: 8px 6px 8px 12px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); }
+.bx .fname { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bx .fnote { font-size: 12px; color: var(--soft); text-align: right; max-width: 170px; }
+.bx .fnote.ok { color: #3E6B3A; font-weight: 600; }
+.bx .fx { width: 32px; height: 32px; border-radius: 16px; border: 1px solid var(--line); background: var(--sand); color: var(--ink); cursor: pointer; font-size: 16px; }
+.bx .linkrow { display: flex; flex-direction: column; gap: 6px; }
+.bx .lchip { padding: 5px 10px; border-radius: 10px; background: var(--sand); font-size: 12px; color: #4A3423; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bx button:focus-visible, .bx textarea:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
 .loading { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; background: #140A04; color: #F2D9AE; font-family: var(--display); font-size: 1.1rem; transition: opacity .6s; }
 .loading.done { opacity: 0; pointer-events: none; }
@@ -1933,6 +1946,7 @@ $("reset").onclick = () => { closePanel(); hovered = null; view.tx = bayX(0); vi
 
 // ---------- builder: describe the game, then fill the game box one card at a time ----------
 const QS = [
+  { key: "place", label: "Fits", title: "Where does the game fit?", opts: [["At the end of a course, to review it", "Course end", "end"], ["In the middle of a course, as a break", "Mid-course", "mid"], ["Before training, as a warm-up", "Warm-up", "pre"], ["On its own", "Standalone", "solo"]] },
   { key: "goal", label: "Goal", title: "What should people walk away with?", opts: [["Know a technology better", "Know tech", "lt"], ["Get better at a sales method", "Sales skill", "ls"], ["Actually start using a technology", "Use tech", "it"], ["Put a sales method into practice", "Sales habit", "is"]] },
   { key: "ppl", label: "Players", title: "How many people will play?", opts: [["Just one, self-paced", "Solo", 1], ["A small group, 2 to 8", "2–8", 6], ["A team, 9 to 25", "9–25", 15], ["A big room, 25 to 200", "25–200", 80], ["An event, 200+", "200+", 500]] },
   { key: "len", label: "Time", title: "How long should it run?", opts: [["About 5 to 15 minutes", "Quick", "quick"], ["One session, 15 to 60 minutes", "Session", "session"], ["An hour to two days", "Long", "long"], ["A little at a time over weeks", "Weeks", "weeks"]] },
@@ -1955,16 +1969,65 @@ const SALES_RX = /\b(sales|sell\w*|deal|deals|buyer|customer|prospect|pipeline|o
 const TECH_RX = /\b(product|feature|platform|api|integration|systems?|software|technical|data|security|tool|ai|cloud|architecture|setup)\b/i;
 const IMPL_RX = /\b(rollout|roll out|adopt\w*|actually use|go live|launch|implement\w*|in practice|everyday)\b/i;
 const STOP = new Set("about after again also because been before being from have into just like more most need only other over some such than that their them then there these they this those through very want what when where which while with would your ours our we the and for are was were you".split(" "));
-const BX = { step: 0, text: "", ans: {}, picked: null, results: null, prompt: "" };
+const BX = { step: 0, text: "", ans: {}, picked: null, results: null, prompt: "", files: [] };
 const N = QS.length;
+const LIBS = { pdf: "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js", pdfw: "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js",
+  mammoth: "https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js", jszip: "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" };
+const TEXT_EXT = ["txt", "md", "csv", "tsv", "vtt", "srt", "json", "html", "htm", "xml", "rtf"];
+const MAX_FILE = 30 * 1024 * 1024, KEEP_CHARS = 60000;
+function loadScript(src) { return new Promise((res, rej) => { if (document.querySelector(`script[src="${src}"]`)) return res(); const el = document.createElement("script"); el.src = src; el.onload = res; el.onerror = () => rej(new Error("Couldn't load a reader")); document.head.appendChild(el); }); }
+function unXml(t) { return t.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&"); }
+async function readCourseFile(file) {
+  const ext = (file.name.split(".").pop() || "").toLowerCase();
+  if (file.size > MAX_FILE) return { text: "", note: "Too big to read here. Attach it in Claude." };
+  if (TEXT_EXT.includes(ext) || (file.type || "").startsWith("text/")) {
+    let t = await file.text();
+    if (ext === "html" || ext === "htm" || ext === "xml") t = new DOMParser().parseFromString(t, ext === "xml" ? "text/xml" : "text/html").documentElement.textContent || "";
+    if (ext === "vtt" || ext === "srt") t = t.replace(/^WEBVTT.*$/gm, "").replace(/^\d+\s*$/gm, "").replace(/^[\d:.,]+\s*-->.*$/gm, "");
+    if (ext === "rtf") t = t.replace(/\\[a-z]+-?\d* ?|[{}]/g, "");
+    return { text: t, note: "Read" };
+  }
+  if (ext === "pdf") {
+    await loadScript(LIBS.pdf); window.pdfjsLib.GlobalWorkerOptions.workerSrc = LIBS.pdfw;
+    const pdf = await window.pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+    const n = Math.min(pdf.numPages, 120), out = [];
+    for (let i = 1; i <= n; i++) { const page = await pdf.getPage(i); const tc = await page.getTextContent(); out.push(tc.items.filter(x => "str" in x).map(x => x.str).join(" ")); }
+    const t = out.join("\n");
+    return { text: t, note: t.trim() ? `${n} page${n > 1 ? "s" : ""} read` : "No text found (it may be scanned). Attach it in Claude." };
+  }
+  if (ext === "docx") { await loadScript(LIBS.mammoth); const r = await window.mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() }); return { text: r.value || "", note: "Read" }; }
+  if (ext === "pptx") {
+    await loadScript(LIBS.jszip); const zip = await window.JSZip.loadAsync(await file.arrayBuffer());
+    const slides = Object.keys(zip.files).filter(n => /^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a, b) => +a.match(/(\d+)\.xml$/)[1] - +b.match(/(\d+)\.xml$/)[1]);
+    const out = []; for (const sl of slides) { const x = await zip.file(sl).async("string"); out.push(unXml((x.match(/<a:t>[^<]*<\/a:t>/g) || []).map(t => t.slice(5, -6)).join(" "))); }
+    return { text: out.join("\n"), note: `${slides.length} slide${slides.length === 1 ? "" : "s"} read` };
+  }
+  if ((file.type || "").startsWith("image/")) return { text: "", note: "Image. Attach it in Claude with your prompt." };
+  if (["mp4", "mov", "m4a", "mp3", "wav"].includes(ext)) return { text: "", note: "Video or audio. Add a transcript file to use its words." };
+  return { text: "", note: "Can't read this type here. Attach it in Claude." };
+}
+async function addCourseFiles(list) {
+  const files = [...list].slice(0, 12);
+  for (const file of files) {
+    const entry = { name: file.name, text: "", note: "Reading…", busy: true }; BX.files.push(entry); renderBX();
+    try { const r = await readCourseFile(file); entry.text = r.text.replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim().slice(0, KEEP_CHARS); entry.note = r.note; }
+    catch (err) { entry.note = "Couldn't read it here. Attach it in Claude."; }
+    entry.busy = false; renderBX();
+  }
+}
+const URL_RX = /\bhttps?:\/\/[^\s<>"')\]]+/gi;
+function linksIn(t) { return [...new Set((t.match(URL_RX) || []).map(u => u.replace(/[.,;:!?]+$/, "")))]; }
+function courseText() { return BX.files.map(x => x.text).filter(Boolean).join("\n"); }
 
 function bxInputs() {
   const desc = BX.text.trim(), A = BX.ans;
-  const inferred = {}; for (const [k, rx] of Object.entries(CONTENT_RX)) { const m = desc.match(rx); if (m) inferred[k] = m.length; }
-  const words = [...new Set((desc.toLowerCase().match(/[a-z][a-z-]{3,}/g) || []).filter(w => !STOP.has(w)))];
+  const all = (desc + "\n" + courseText()).replace(URL_RX, " ");
+  const inferred = {}; for (const [k, rx] of Object.entries(CONTENT_RX)) { const m = all.match(rx); if (m) inferred[k] = Math.min(m.length, 6); }
+  const freq = {}; for (const w of (all.toLowerCase().match(/[a-z][a-z-]{3,}/g) || [])) if (!STOP.has(w)) freq[w] = (freq[w] || 0) + 1;
+  const words = Object.keys(freq).sort((a, b) => freq[b] - freq[a]).slice(0, 60);
   const val = k => (A[k] && A[k] !== "Auto") ? QS.find(q => q.key === k).opts.find(o => o[1] === A[k])[2] : "";
-  return { desc, goal: val("goal"), ppl: +val("ppl") || 0, len: val("len"), del: val("del"), con: "", ai: val("ai"), feel: val("feel"),
-    inferred, words, sales: SALES_RX.test(desc), tech: TECH_RX.test(desc), impl: IMPL_RX.test(desc) };
+  return { desc, place: val("place"), goal: val("goal"), ppl: +val("ppl") || 0, len: val("len"), del: val("del"), con: "", ai: val("ai"), feel: val("feel"),
+    inferred, words, sales: SALES_RX.test(all), tech: TECH_RX.test(all), impl: IMPL_RX.test(all) };
 }
 function scoreGame(g, I) {
   let sc = 0; const why = [];
@@ -1978,15 +2041,31 @@ function scoreGame(g, I) {
   if (I.ai === "noai" && g.ai) sc -= 6;
   if (I.feel) { const txt = [g.n, g.h, g.i || "", g.r ? g.r[0] : ""].join(" ");
     if (I.feel === "warm") { if (g.e === 1 && g.len.includes("quick")) { sc += 2; why.push("Quick warm-up"); } }
-    else if (FEELRX[I.feel].test(txt)) { sc += 2; why.push(QS[5].opts.find(o => o[2] === I.feel)[1]); } }
+    else if (FEELRX[I.feel].test(txt)) { sc += 2; why.push(QS.find(q => q.key === "feel").opts.find(o => o[2] === I.feel)[1]); } }
   if (I.words.length) { const txt = [g.n, g.h, g.x, g.i || "", g.r ? g.r.join(" ") : ""].join(" ").toLowerCase(); let w = 0; for (const t of I.words) if (txt.includes(t)) w += .5; sc += Math.min(3, w); }
+  if (I.place === "end") { const review = g.c.some(c => c === "facts" || c === "concepts" || c === "judgment") && (g.len.includes("quick") || g.len.includes("session"));
+    if (review) { sc += 2; why.push("Good course review"); } if (g.len.includes("weeks") && !g.len.includes("session")) sc -= 2; }
+  if (I.place === "mid" || I.place === "pre") { if (g.len.includes("quick") && g.e <= 2) { sc += 2; why.push(I.place === "mid" ? "Quick course break" : "Quick warm-up"); } else if (!g.len.includes("session")) sc -= 1; }
   if (used.has(g.n)) { sc -= 1; why.push("You've used this one"); }
   sc -= g.e * .2;
   return { g, sc, why };
 }
 function refOf(g) { return g.i ? `Inspired by ${g.i}` : g.r ? `Feels like ${g.r[0]}` : ""; }
 function buildPrompt(g, I) {
-  const lines = ["I'm building a learning game for people at a technology company. Build it with me, step by step.", "", "WHAT THE GAME IS ABOUT", I.desc || "(I'll paste my content next.)"];
+  const links = linksIn(BX.text), files = BX.files;
+  const about = I.desc.trim();
+  const lines = ["I'm building a learning game for people at a technology company. Build it with me, step by step.", "", "WHAT THE GAME IS ABOUT", about || (files.length ? "It's based on the course material below." : "(I'll paste my content next.)")];
+  if (I.place === "end") lines.push("", "This game goes at the end of my course. Build it to review what the course covered, using only the course material.");
+  if (I.place === "mid") lines.push("", "This game goes in the middle of my course as a short break that reinforces what came just before it.");
+  if (I.place === "pre") lines.push("", "This game is a warm-up before the training starts. Keep it light and low-stakes.");
+  if (links.length) lines.push("", "LINKS TO MY MATERIAL", ...links.map(u => "- " + u), "If you can't open a link, tell me and I'll paste or attach what's there.");
+  if (files.length) {
+    lines.push("", "MY COURSE FILES", ...files.map(x => `- ${x.name}${x.text ? "" : " (I'll attach this one)"}`));
+    let budget = 9000; const parts = [];
+    for (const x of files) { if (!x.text || budget <= 0) continue; const cut = x.text.slice(0, budget); budget -= cut.length; parts.push(`--- ${x.name} ---`, cut + (cut.length < x.text.length ? "\n[...cut short; I'll attach the full file]" : "")); }
+    if (parts.length) lines.push("", "WHAT'S IN THEM (text pulled from the files)", ...parts);
+    lines.push("", "Use only facts from my material for the game's questions, clues, and answers. If something is missing or unclear, ask me instead of making it up.");
+  }
   const ctx = []; const A = BX.ans;
   QS.forEach(q => { const v = A[q.key]; if (v && v !== "Auto") { const o = q.opts.find(x => x[1] === v); ctx.push(`${q.title} ${o[0]}`); } });
   if (ctx.length) lines.push("", "WHAT I KNOW SO FAR", ...ctx.map(c => "- " + c));
@@ -2007,7 +2086,7 @@ function buildPrompt(g, I) {
 const backBtn = `<button type="button" class="round" data-act="back" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>`;
 function topBar(withBack) { return `<div class="top">${withBack ? backBtn : ""}<h1 id="btitle">Let's build a game</h1><button type="button" class="round" data-act="close" aria-label="Close">&times;</button></div>`; }
 function gameBox() {
-  const t = BX.text.trim(); const title = BX.picked ? BX.picked.n : t ? (t.length > 46 ? t.slice(0, 44) + "…" : t) : "Untitled game";
+  const t = BX.text.replace(URL_RX, "").trim() || (BX.files[0] ? BX.files[0].name : ""); const title = BX.picked ? BX.picked.n : t ? (t.length > 46 ? t.slice(0, 44) + "…" : t) : "Untitled game";
   const filled = QS.filter(q => BX.ans[q.key]).length;
   return `<div class="gbox"><div class="gtop"><div><span class="glabel">Your game box</span><span class="gtitle">${esc(title)}</span></div><span class="prog">${filled} of ${N}</span></div>
     <div class="slots">${QS.map((q, i) => { const v = BX.ans[q.key]; const cur = BX.step === i + 1; const cls = cur ? "cur" : v ? "full" : "empty";
@@ -2017,8 +2096,14 @@ function gameBox() {
 function renderBX(focusSel) {
   const st = BX.step; let h = "";
   if (st === 0) {
-    h = topBar(false) + `<div style="display:flex;flex-direction:column;gap:10px"><label for="bxabout" class="bxq">What's the game about?</label><p class="sub">Paste notes, a Slack thread, or a sentence. We'll ask the rest next.</p></div>
-      <textarea id="bxabout" placeholder="e.g. Our reps freeze when buyers say “we already use a competitor”…">${esc(BX.text)}</textarea>
+    h = topBar(false) + `<div style="display:flex;flex-direction:column;gap:10px"><label for="bxabout" class="bxq">What's the game about?</label><p class="sub">Type your idea, paste notes or links, or drop in your course files. We'll ask the rest next.</p></div>
+      <textarea id="bxabout" placeholder="e.g. A game for the end of our new onboarding course, so reps can practice the objections from module 3. https://…">${esc(BX.text)}</textarea>
+      ${(() => { const ls = linksIn(BX.text); return ls.length ? `<div class="linkrow"><span class="small">Links we'll include (${ls.length})</span><div class="pills">${ls.map(u => `<span class="lchip" title="${esc(u)}">${esc(u.replace(/^https?:\/\//, "").slice(0, 38))}${u.length > 46 ? "…" : ""}</span>`).join("")}</div></div>` : ""; })()}
+      <div class="drop" id="bxdrop"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"></path><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"></path></svg>
+        <span><b>Drop your course files here</b> or <label for="bxfile" class="browse">browse</label></span>
+        <span class="small">PDF, Word, PowerPoint, text, or transcripts. Files stay in your browser and are never uploaded.</span>
+        <input type="file" id="bxfile" multiple accept=".pdf,.docx,.pptx,.txt,.md,.csv,.tsv,.vtt,.srt,.json,.html,.htm,.xml,.rtf,image/*" class="sr"></div>
+      ${BX.files.length ? `<ul class="flist">${BX.files.map((x, i) => `<li><span class="fname">${esc(x.name)}</span><span class="fnote${x.text ? " ok" : ""}">${esc(x.note)}</span>${x.busy ? "" : `<button type="button" class="fx" data-rmfile="${i}" aria-label="Remove ${esc(x.name)}">&times;</button>`}</li>`).join("")}</ul>` : ""}
       <div style="display:flex;flex-direction:column;gap:10px"><span class="small">Or start from one of these</span><div class="pills">${STARTERS.map(x => `<button type="button" class="pill" data-starter="${esc(x)}">${esc(x)}</button>`).join("")}</div></div>
       <div class="foot"><button type="button" class="primary" data-act="start">${BX.picked ? "Next: fill the box" : "Next: build the box"}</button>
       <button type="button" class="textlink" data-act="skipall">${BX.picked ? `Skip the questions, write my ${esc(BX.picked.n)} prompt` : "Skip the questions, just find games"}</button></div>`;
@@ -2063,14 +2148,26 @@ function bxFind() {
 }
 function buildFrom(name) { const g = G.find(x => x.n === name); if (!g) return; BX.picked = g; BX.fromList = true; BX.prompt = buildPrompt(g, bxInputs()); BX.step = N + 3; setBuilder(true); renderBX("#bxq"); const m = gameMeshes.get(name); if (m) flyTo(m, 300); }
 function bxFresh() { BX.picked = null; BX.fromList = false; if (BX.step > N + 1) BX.step = 0; if ($("bxbody").innerHTML) renderBX(); setBuilder(true); }
+function bxRestore(d) { const b = d && d.bx; if (!b) return; BX.text = b.text || ""; BX.ans = b.ans || {}; BX.files = (b.files || []).map(x => ({ name: x.name, note: x.note, text: x.text || "" })); BX.step = Math.min(b.step || 0, N + 1); if (b.open) setBuilder(true); }
+window.claude?.hot?.snapshot?.(() => ({ bx: { text: BX.text, ans: BX.ans, step: BX.step, open: !$("builder").hidden, files: BX.files.filter(x => !x.busy).map(x => ({ name: x.name, note: x.note, text: x.text.slice(0, 20000) })) } }));
+window.claude?.hot?.ready ? window.claude.hot.ready(bxRestore) : bxRestore(window.claude?.hot?.data ?? {});
 $("buildbtn").onclick = () => { if ($("builder").hidden) bxFresh(); else setBuilder(false); };
 $("listbuild").onclick = bxFresh;
 $("showall").onclick = () => { flt.only = null; applyFilter(); $("matchnote").hidden = true; };
-$("bxbody").addEventListener("input", e => { if (e.target.id === "bxabout") BX.text = e.target.value; });
+let linkTimer = null;
+$("bxbody").addEventListener("input", e => { if (e.target.id === "bxabout") { BX.text = e.target.value; clearTimeout(linkTimer);
+  const had = $("bxbody").querySelector(".linkrow") ? 1 : 0, now = linksIn(BX.text).length;
+  if (now !== (had ? +($("bxbody").querySelector(".linkrow .small").textContent.match(/\d+/) || [0])[0] : 0)) linkTimer = setTimeout(() => { const ta = $("bxabout"), pos = ta.selectionStart; renderBX(); const t2 = $("bxabout"); t2.focus(); t2.setSelectionRange(pos, pos); }, 700); } });
+$("bxbody").addEventListener("change", e => { if (e.target.id === "bxfile" && e.target.files.length) addCourseFiles(e.target.files); });
+$("builder").addEventListener("dragover", e => { if (BX.step !== 0) return; e.preventDefault(); const d = $("bxdrop"); if (d) d.classList.add("over"); });
+$("builder").addEventListener("dragleave", e => { const d = $("bxdrop"); if (d && !$("builder").contains(e.relatedTarget)) d.classList.remove("over"); });
+$("builder").addEventListener("drop", e => { if (BX.step !== 0) return; e.preventDefault(); const d = $("bxdrop"); if (d) d.classList.remove("over"); if (e.dataTransfer.files.length) addCourseFiles(e.dataTransfer.files);
+  else { const u = e.dataTransfer.getData("text/uri-list") || e.dataTransfer.getData("text/plain"); if (u) { BX.text = (BX.text.trim() + "\n" + u.trim()).trim(); renderBX("#bxabout"); } } });
 $("bxbody").addEventListener("click", async e => {
   const t = e.target.closest("button"); if (!t) return;
   const act = t.dataset.act;
   if (t.dataset.starter) { BX.text = BX.text.trim() ? BX.text.trim() + "\n" + t.dataset.starter : t.dataset.starter; renderBX("#bxabout"); return; }
+  if (t.dataset.rmfile) { BX.files.splice(+t.dataset.rmfile, 1); renderBX(); return; }
   if (t.dataset.go) { bxGo(+t.dataset.go); return; }
   if (t.dataset.pick) { BX.ans[QS[BX.step - 1].key] = t.dataset.pick; bxGo(BX.step + 1); return; }
   if (t.dataset.build) { BX.picked = G.find(x => x.n === t.dataset.build); BX.fromList = false; BX.prompt = buildPrompt(BX.picked, bxInputs()); bxGo(N + 3); return; }
